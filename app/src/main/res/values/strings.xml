@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-	<string name="app_name">SocksTun</string>
+	<string name="app_name">ZYX PROXY Apps</string>
 	<string name="socks_addr">Socks Address</string>
 	<string name="socks_udp_addr">Socks UDP Address</string>
 	<string name="socks_port">Socks Port</string>
