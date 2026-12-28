@@ -100,8 +100,6 @@ public class MainActivity extends Activity {
 
         @JavascriptInterface
         public boolean isEnabled() { return prefs.getEnable(); }
-
-        @JavascriptInterface
     }
 
     private void startVpn() {
