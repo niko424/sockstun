@@ -102,13 +102,6 @@ public class MainActivity extends Activity {
         public boolean isEnabled() { return prefs.getEnable(); }
 
         @JavascriptInterface
-        public void openWeb(String url) {
-            runOnUiThread(() -> {
-                Intent i = new Intent(MainActivity.this, WebActivity.class);
-                i.putExtra("url", url);
-                startActivity(i);
-            });
-        }
     }
 
     private void startVpn() {
