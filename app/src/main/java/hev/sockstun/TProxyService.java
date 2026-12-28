@@ -54,7 +54,16 @@ public class TProxyService extends VpnService {
     @Override public void onRevoke() { stopService(); super.onRevoke(); }
 
     public void startService() {
-        if (tunFd != null) return;
+        // kalau sesi lama masih nyala, stop dulu biar sesi baru beneran kepake
+        if (tunFd != null) {
+            try { TProxyStopService(); } catch (Exception ignored) {}
+            try { tunFd.close(); } catch (Exception ignored) {}
+            tunFd = null;
+            new Preferences(this).setEnable(false);
+            stopForeground(true);
+            stopRelay();
+        }
+
         Preferences prefs = new Preferences(this);
         SharedPreferences zx = getSharedPreferences("zyx", MODE_PRIVATE);
         String proto = zx.getString("proxy_proto", "socks5");
@@ -290,7 +299,7 @@ public class TProxyService extends VpnService {
         stopRelay();
         try { tunFd.close(); } catch (IOException e) {}
         tunFd = null;
-        System.exit(0);
+        stopSelf();
     }
 
     private void createNotification(String channelName) {
