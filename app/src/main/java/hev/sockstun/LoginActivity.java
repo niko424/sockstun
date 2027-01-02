@@ -1,18 +1,19 @@
 package hev.sockstun;
 
 import android.app.Activity;
+import android.content.Intent;
 import android.os.Bundle;
 import android.webkit.CookieManager;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
-import android.content.Intent;
 
 public class LoginActivity extends Activity {
     public static final String LOGIN_URL = "https://nikozyxofficial.my.id/login.php";
     public static final String DASHBOARD_URL = "https://nikozyxofficial.my.id/dashboard.php";
 
     private WebView web;
+    private boolean redirected = false;
 
     @Override
     protected void onCreate(Bundle b) {
@@ -29,7 +30,8 @@ public class LoginActivity extends Activity {
         web.setWebViewClient(new WebViewClient() {
             @Override
             public boolean shouldOverrideUrlLoading(WebView v, String url) {
-                if (url != null && url.contains("dashboard.php")) {
+                if (!redirected && url != null && url.contains("dashboard.php")) {
+                    redirected = true;
                     gotoIntro();
                     return true;
                 }
@@ -37,11 +39,20 @@ public class LoginActivity extends Activity {
             }
             @Override
             public void onPageFinished(WebView v, String url) {
-                if (url != null && url.contains("dashboard.php")) gotoIntro();
+                if (!redirected && url != null && url.contains("dashboard.php")) {
+                    redirected = true;
+                    gotoIntro();
+                }
             }
         });
         setContentView(web);
         web.loadUrl(LOGIN_URL);
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        redirected = false;
     }
 
     private void gotoIntro() {

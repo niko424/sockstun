@@ -14,6 +14,7 @@ import android.webkit.WebViewClient;
 import android.widget.Toast;
 
 public class MainActivity extends Activity {
+    public static boolean introPassed = false;
     private WebView web;
     private Preferences prefs;
     private ValueCallback<Uri[]> filePathCallback;
@@ -22,6 +23,11 @@ public class MainActivity extends Activity {
 
     protected void onCreate(Bundle b) {
         super.onCreate(b);
+        if (!introPassed) {
+            startActivity(new Intent(this, LoginActivity.class));
+            finish();
+            return;
+        }
         prefs = new Preferences(this);
         web = new WebView(this);
         WebSettings s = web.getSettings();

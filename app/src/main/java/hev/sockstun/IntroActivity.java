@@ -30,6 +30,7 @@ public class IntroActivity extends Activity {
     private void gotoMain() {
         if (skipped) return;
         skipped = true;
+        MainActivity.introPassed = true;
         startActivity(new Intent(this, MainActivity.class));
         finish();
     }
