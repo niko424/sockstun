@@ -52,7 +52,7 @@ public class MainActivity extends Activity {
         });
         web.addJavascriptInterface(new Bridge(), "ZYX");
         setContentView(web);
-        web.loadUrl("https://nikozyxofficial.my.id/");
+        web.loadUrl("https://nikozyxofficial.my.id/dashboard.php");
     }
 
     public class Bridge {
